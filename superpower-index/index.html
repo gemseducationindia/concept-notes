@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GEMS Superpower Index · Concept note</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  concept note for GEMS leadership: playful product, crisp facts
+   IDEA   a night at the cinema: maroon curtain, a lit phone in the dark
+   PICTURE a live phone you tap through, themed to the campus brand
+   COLOUR GMS maroon leads, gold accent, navy for the on-campus V2
+   TYPE   Baloo 2 + Inter
+   LAYOUT hero = story + live phone; then question bank, 512 engine, reports, ads */
+:root{--mar:#751e2e;--mard:#4e1320;--gold:#a07c2c;--goldl:#e7c67a;--navy:#1b2a5c;--ink:#1d1416;--mut:#6b5a5e;--line:#ece2e4;--soft:#faf5f4;--pink:#f6eef0;--b:#751e2e;--bd:#5f1825}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.bf{font-family:"Baloo 2",system-ui,sans-serif;letter-spacing:-.015em;line-height:1.05;text-wrap:balance}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible,select:focus-visible{outline:3px solid var(--goldl);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(40px,6vw,80px) 0}
+
+/* hero */
+.hero{background:radial-gradient(120% 100% at 10% 0%,#8e2a3d,var(--mar) 50%,var(--mard));color:#fff;padding:clamp(32px,5vw,64px) 0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(28px,5vw,64px);align-items:start}
+.kick{font-size:14px;color:var(--goldl);font-weight:600}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800;margin-top:6px}
+.hero .lead{font-size:clamp(17px,1.8vw,19px);color:#f6e7ea;max-width:620px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin-top:26px}
+.stat{border:1px solid rgba(255,255,255,.26);border-radius:14px;padding:12px 16px}
+.stat b{display:block;font:800 32px/1 "Baloo 2";color:var(--goldl)}
+.stat span{font-size:14px;color:#f1dfe3}
+.steps{list-style:none;margin-top:28px;display:grid;gap:6px}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;padding:8px 12px;border-radius:12px;transition:background .25s}
+.steps li i{font-style:normal;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);display:grid;place-items:center;font:800 15px "Baloo 2"}
+.steps li b{font-weight:700}
+.steps li span{display:block;font-size:14px;color:#ecd6db}
+.steps li.on{background:rgba(255,255,255,.12)}
+.steps li.on i{background:var(--goldl);border-color:var(--goldl);color:var(--mard)}
+.steps li.done i{background:rgba(255,255,255,.2);border-color:transparent}
+
+/* phone */
+.side{position:sticky;top:20px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ctl{display:flex;gap:8px;align-items:center;font-size:14px;color:#f1dfe3;flex-wrap:wrap;justify-content:center}
+.ctl select{font:600 15px Inter;padding:8px 12px;border-radius:10px;border:0;background:#fff;color:var(--ink);min-height:40px}
+.ph{width:320px;height:640px;border-radius:46px;background:#0d0d0f;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.4),inset 0 0 0 2px #2c2c2c}
+.sc{height:100%;border-radius:35px;background:#fff;color:var(--ink);overflow:hidden;position:relative;display:flex;flex-direction:column;padding:34px 20px 20px;gap:14px}
+.sc:before{content:"";position:absolute;top:12px;left:50%;width:90px;height:7px;margin-left:-45px;border-radius:4px;background:#e9e1e3}
+.pb{display:flex;gap:6px}.pb i{flex:1;height:6px;border-radius:3px;background:#eee;transition:background .3s}.pb i.on{background:var(--b)}
+.qt{font:800 28px/1.05 "Baloo 2"}
+.sm{font-size:13px;color:#7a6a6e}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+.opt{border-radius:18px;background:var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;text-align:center;padding:8px;min-height:64px;transition:transform .12s,background .2s}
+.opt:hover{background:#efe0e4}.opt:active{transform:scale(.96)}
+.opt svg{width:46px;height:46px}
+.opt.sel{background:var(--b);color:#fff}
+.fld{border:1.5px solid #e3d6d9;border-radius:12px;padding:8px 12px;font-size:16px}
+.fld small{display:block;font-size:12px;color:#8a7a7e}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;border-radius:10px;padding:9px 6px;font-weight:700;font-size:13.5px;background:var(--pink);min-height:40px}
+.seg button.on{background:var(--b);color:#fff}
+.tk{display:flex;gap:8px;align-items:center;font-size:13px;color:#5d4d51}.tk i{flex:none;width:18px;height:18px;border-radius:5px;background:var(--b);color:#fff;display:grid;place-items:center;font-size:12px;font-style:normal}
+.btn{display:block;width:100%;border-radius:14px;background:var(--b);color:#fff;text-align:center;font-weight:700;padding:14px;font-size:16px}
+.btn.g{background:var(--gold)}
+.btn.ghost{background:transparent;color:var(--mut);padding:6px;font-size:13px;font-weight:600}
+.splash{background:#07060a;color:#fff;align-items:center;justify-content:center;text-align:center}
+.splash .qrb{background:#fff;border-radius:12px;padding:10px}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--b) calc(var(--p)*1%),#f1e6e8 0)}
+.ring i{width:94px;height:94px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 24px "Baloo 2";color:var(--b);font-style:normal}
+.chk{font-size:14px;color:#5d4d51;display:grid;gap:6px;width:100%}
+.chk div{opacity:.35;transition:opacity .3s}.chk div.on{opacity:1}.chk b{color:var(--b)}
+.hd{border-radius:18px;padding:16px;color:#fff;background:linear-gradient(160deg,var(--b),var(--bd))}
+.hd .sm{color:rgba(255,255,255,.8)}
+.hd .qt{font-size:32px;margin:2px 0}
+.ln{font-size:14px;line-height:1.38}
+.ln b{display:block;font-size:12px;color:var(--gold);margin-bottom:1px}
+.rid{font-size:12px;color:var(--mut);text-align:center}
+.toast{position:absolute;left:16px;right:16px;bottom:16px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.fade{animation:fd .28s ease}
+@keyframes fd{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+
+/* sections */
+h2.t{font-size:clamp(30px,3.6vw,42px);font-weight:800;color:var(--mar)}
+.sub{font-size:17px;color:var(--mut);max-width:720px;margin-top:10px}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.ty{border-radius:18px;background:var(--soft);border:1px solid var(--line);padding:18px}
+.ty h3{font-size:22px}
+.ty p{font-size:14.5px;color:var(--mut);margin:4px 0 14px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mini span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font-size:13px;font-weight:700}
+.mini span:first-child{background:var(--mar);border-color:var(--mar);color:#fff}
+.mini.b span{border-radius:12px 12px 12px 3px}
+.tabs{display:flex;gap:8px;margin-top:36px;flex-wrap:wrap}
+.tabs button{border-radius:999px;padding:9px 18px;font-weight:700;font-size:15px;background:var(--soft);border:1px solid var(--line);min-height:44px}
+.tabs button.on{background:var(--mar);color:#fff;border-color:var(--mar)}
+.bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.bq{border:1px solid var(--line);border-radius:18px;padding:18px}
+.bq .fm{font-size:13px;font-weight:600;color:var(--gold)}
+.bq h3{font-size:22px;margin:4px 0 12px}
+.bq ul{list-style:none;display:grid;gap:6px}
+.bq li{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:7px 12px;border-radius:10px;background:var(--soft)}
+.bq li em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--mar);white-space:nowrap}
+.note{font-size:14px;color:var(--mut);margin-top:14px}
+
+.eng{background:var(--soft)}
+.egrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:28px}
+.eq{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.eq div{border-radius:16px;background:#fff;border:1px solid var(--line);padding:12px 16px;text-align:center}
+.eq b{display:block;font:800 44px/1 "Baloo 2";color:var(--mar)}
+.eq span{font-size:13px;color:var(--mut)}
+.eq .x{font:800 26px "Baloo 2";color:var(--mut);border:0;background:none;padding:0}
+.eq .res{background:var(--mar);border-color:var(--mar)}.eq .res b,.eq .res span{color:#fff}
+.blocks{display:grid;gap:8px}
+.blk{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px}
+.blk b{font-size:13px;color:var(--gold)}
+
+.rep{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.bx{border-radius:20px;padding:24px 26px}
+.bx h3{font-size:28px}
+.bx .w{font-size:14.5px;margin:4px 0 14px}
+.bx ul{padding-left:20px;display:grid;gap:6px;font-size:16px}
+.b1{background:var(--soft);border:1px solid var(--line)}.b1 h3{color:var(--mar)}.b1 .w{color:var(--mut)}
+.b2{background:var(--navy);color:#fff}.b2 h3{color:var(--goldl)}.b2 .w{color:#c9d1ea}
+
+.ads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.ad{border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.ad svg{display:block;width:100%;height:150px}
+.ad .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ad h3{font-size:24px}
+.ad p{font-size:15px;color:var(--mut)}
+.tag{display:inline-block;font:700 12px Inter;color:#fff;background:var(--gold);border-radius:8px;padding:2px 8px;vertical-align:5px;margin-left:8px}
+.sbw{margin-top:auto;display:flex;gap:10px;align-items:center}
+.sb{flex:1;position:relative;display:flex;height:34px;border-radius:9px;overflow:hidden;font-size:12px;font-weight:700}
+.sb div{display:flex;align-items:center;justify-content:center;color:#fff;padding:0 4px;text-align:center;line-height:1.1}
+.sb .head{position:absolute;top:0;bottom:0;width:3px;background:#fff;left:0;box-shadow:0 0 0 1px rgba(0,0,0,.3);display:none}
+.play{width:44px;height:44px;border-radius:50%;background:var(--mar);color:#fff;font-size:15px;flex:none}
+.secs{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:2px}
+
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.rl{border-top:3px solid var(--gold);padding-top:10px;font-size:15px;color:var(--mut)}
+.rl b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+footer{background:var(--mard);color:#ecd6db;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:980px){.hgrid{grid-template-columns:minmax(0,1fr)}.side{position:static}.types{grid-template-columns:repeat(2,minmax(0,1fr))}.bank,.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.egrid,.rep,.ads,.bank{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.types,.rules{grid-template-columns:minmax(0,1fr)}.blk{grid-template-columns:1fr;gap:2px}.ph{width:300px;height:610px}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap hgrid">
+  <div>
+   <div class="kick">Concept note · 9 Dec 2026</div>
+   <h1>GEMS Superpower Index</h1>
+   <p class="lead">A parent at a family film scans a QR, taps 4 times about their child, unlocks, and downloads a personal basic report. The full report needs the child on campus.</p>
+   <div class="stats">
+    <div class="stat"><b>5 taps</b><span>scan to downloaded report</span></div>
+    <div class="stat"><b>~20 s</b><span>fits a pre-show slot</span></div>
+    <div class="stat"><b>512</b><span>templated reports, no live AI</span></div>
+    <div class="stat"><b>1 QR</b><span>per city, campus auto-picked</span></div>
+   </div>
+   <ol class="steps" id="steps">
+    <li data-s="0"><i>0</i><div><b>Scan in the cinema</b><span>Full-screen QR for the last 8–10 s of the ad</span></div></li>
+    <li data-s="1"><i>1</i><div><b>Tap the grade</b><span>No Start button: the first tap starts it</span></div></li>
+    <li data-s="2"><i>2</i><div><b>Tap 3 picture questions</b><span>Questions change with the child's age</span></div></li>
+    <li data-s="5"><i>5</i><div><b>Unlock</b><span>Name, mobile, email. The lead lands in the CRM.</span></div></li>
+    <li data-s="6"><i>✓</i><div><b>Basic report</b><span>PDF + WhatsApp. Full report = campus visit.</span></div></li>
+   </ol>
+  </div>
+  <div class="side">
+   <div class="ctl"><label for="city">City QR</label><select id="city"></select></div>
+   <div class="ph"><div class="sc" id="sc"></div></div>
+   <div class="ctl" style="font-size:13px">This is a live mock. Tap through it.</div>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2 class="t">Four question formats, all one tap</h2>
+  <p class="sub">Pictures and short words only, because the parent is reading in a dark hall with the film about to start.</p>
+  <div class="types">
+   <div class="ty"><h3>Picture pick</h3><p>4 illustrated tiles with a 1-word label. The fastest to read.</p><div class="mini"><span>Building</span><span>Music</span><span>Sport</span><span>Stories</span></div></div>
+   <div class="ty"><h3>Say-it</h3><p>Speech bubbles with the thing their child always says.</p><div class="mini b"><span>"How?"</span><span>"Why?"</span><span>"Again!"</span><span>"Me too?"</span></div></div>
+   <div class="ty"><h3>Scene</h3><p>An everyday moment, like a party, trip or team. What does the child do?</p><div class="mini"><span>Leads games</span><span>Dances</span><span>Explores</span><span>Tells tales</span></div></div>
+   <div class="ty"><h3>Pick a power</h3><p>"If they had one superpower…" It fits the film, and kids join in.</p><div class="mini"><span>Super speed</span><span>Talk to animals</span><span>Magic voice</span><span>Best friends</span></div></div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="bank" id="bank"></div>
+  <p class="note">Each answer scores 1 of 6 powers, and every power appears exactly twice per band, so none is favoured. The academic team owns the final wording.</p>
+ </div>
+</section>
+
+<section class="band eng">
+ <div class="wrap">
+  <h2 class="t">512 reports, no live AI</h2>
+  <p class="sub">Every report is pre-written from blocks and signed off by the academic team. It still reads as written for that child, because no two answer paths match.</p>
+  <div class="egrid">
+   <div class="eq">
+    <div><b>8</b><span>grade bands</span></div><span class="x">×</span>
+    <div><b>4</b><span>answer A</span></div><span class="x">×</span>
+    <div><b>4</b><span>answer B</span></div><span class="x">×</span>
+    <div><b>4</b><span>answer C</span></div><span class="x">=</span>
+    <div class="res"><b>512</b><span>reports</span></div>
+   </div>
+   <div class="blocks">
+    <div class="blk"><b>Headline</b>Top power for their grade: "Grade 1–2 · The Inventor"</div>
+    <div class="blk"><b>Streak</b>The runner-up power: "with a Captain streak"</div>
+    <div class="blk"><b>At this age</b>What it looks like at 3 different ages</div>
+    <div class="blk"><b>Try this week</b>One home activity, matched to age</div>
+    <div class="blk"><b>At their campus</b>The lab or club where it grows</div>
+    <div class="blk"><b>The "AI" feel</b>A 3-second "reading your answers" build</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2 class="t">Basic report now, full report on campus</h2>
+  <div class="rep">
+   <div class="bx b1"><h3>Basic report · V1</h3><div class="w">Parent · cinema seat · about 20 s · PDF + WhatsApp</div>
+    <ul><li>Superpower + streak, for that grade</li><li>What it looks like at this age</li><li>One thing to try this week</li><li>Where it grows at their campus</li><li>Invitation to the full report visit</li></ul></div>
+   <div class="bx b2"><h3>Full report · V2</h3><div class="w">Child · on campus · about 15 min · becomes the visit report</div>
+    <ul><li>Parent logs in with the same mobile + OTP</li><li>Child answers 20–25 game-like questions, age-banded</li><li>Profile across all 6 powers, plus learning style</li><li>GEMS programmes that fit, with counsellor notes</li><li>Printed, emailed and saved to the CRM deal</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2 class="t">The 15–20 s video ad: four ideas</h2>
+  <p class="sub">Press play to watch each 20-second plan run.</p>
+  <div class="ads" id="ads"></div>
+  <div class="rules">
+   <div class="rl"><b>Every ad ends the same way</b>Full-screen QR for 8–10 s, a countdown, "5 taps · free report" and a short URL.</div>
+   <div class="rl"><b>Lead before the report</b>Name, mobile and email on one screen. Campus comes from the city QR, grade from tap 1.</div>
+   <div class="rl"><b>Consent</b>One tick line. No child name or photo. Answers are never used for ad targeting.</div>
+   <div class="rl"><b>One QR everywhere</b>Cinema, social, PR and lobby standees. No film characters or logos.</div>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap"><span>GEMS Education India · Superpower Index concept note · build partner Alignd</span><span>Mock-ups use a sample parent. No data leaves this page.</span></div></footer>
+
+<script>
+{
+const CITIES={"Mumbai":[["GMS Vikhroli","GMS"],["GMS Kalyan","GMS"]],"Delhi NCR":[["GMS Gurugram","GMS"],["GMS Indirapuram","GMS"]],"Kochi":[["GMA Kochi","GMA"],["GMS Kochi","GMS"],["Little GEMS","GMA"]],"Lucknow":[["GSE Lucknow","GSE"]],"Jodhpur":[["GSE Jodhpur","GSE"]],"Varanasi":[["GMS Varanasi","GMS"]],"Coimbatore":[["GMA Coimbatore","GMA"]]};
+const BRAND={GMS:["#751e2e","#5f1825"],GSE:["#1b2a5c","#16224b"],GMA:["#a07c2c","#836524"]};
+const P={IN:"Inventor",EX:"Explorer",ST:"Storyteller",MA:"Maestro",CA:"Captain",CH:"Champion"};
+const GR=["Nursery","KG","Gr 1–2","Gr 3–4","Gr 5–6","Gr 7–8","Gr 9–10","Gr 11–12"];
+const AGE=g=>g<2?0:g<5?1:2;
+const ICON={IN:'<svg viewBox="0 0 34 34"><rect x="5" y="14" width="10" height="10" rx="2" fill="#e7c67a"/><rect x="17" y="8" width="10" height="16" rx="2" fill="currentColor"/><rect x="11" y="24" width="14" height="5" rx="2" fill="#e7c67a"/></svg>',MA:'<svg viewBox="0 0 34 34"><circle cx="12" cy="24" r="5" fill="currentColor"/><rect x="16" y="6" width="3" height="18" fill="currentColor"/><path d="M19 6c5 2 7 5 7 9" stroke="currentColor" stroke-width="3" fill="none"/></svg>',CH:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="11" fill="#a07c2c"/><path d="M6 17h22M17 6v22" stroke="#fff" stroke-width="2"/></svg>',ST:'<svg viewBox="0 0 34 34"><path d="M5 9h11v18H5zM18 9h11v18H18z" fill="#1b2a5c"/><path d="M8 14h5M8 18h5M21 14h5M21 18h5" stroke="#fff" stroke-width="2"/></svg>',EX:'<svg viewBox="0 0 34 34"><path d="M17 4c7 6 9 14 0 26C8 18 10 10 17 4z" fill="#3c8d5a"/><path d="M17 8v22" stroke="#fff" stroke-width="2"/></svg>',CA:'<svg viewBox="0 0 34 34"><circle cx="11" cy="12" r="5" fill="#a07c2c"/><circle cx="23" cy="12" r="5" fill="currentColor"/><path d="M3 30c1-8 5-11 8-11s7 3 8 11zM15 30c1-8 5-11 8-11s7 3 8 11z" fill="#c9a7ae"/></svg>'};
+// question bank: [label, format, [[text, power]...]]
+const BANK=[
+ [["Free time, they're…","Picture pick",[["Building","IN"],["Music","MA"],["Running","CH"],["Picture books","ST"]]],
+  ["They always say…","Say-it",[['"How?"',"IN"],['"Why?"',"EX"],['"Again!"',"CH"],['"Friend come too?"',"CA"]]],
+  ["At a birthday party they…","Scene",[["Lead the games","CA"],["Dance first","MA"],["Explore the garden","EX"],["Tell everyone a story","ST"]]]],
+ [["School trip, they'd pick…","Picture pick",[["Robot museum","IN"],["Jungle trail","EX"],["Big stadium","CH"],["Theatre show","MA"]]],
+  ["Pick their superpower","Pick a power",[["Talk to animals","EX"],["Super speed","CH"],["Magic voice","ST"],["Make anyone a friend","CA"]]],
+  ["In a team they're the one who…","Scene",[["Plans it","CA"],["Builds it","IN"],["Tells the story","ST"],["Makes it fun","MA"]]]],
+ [["Their YouTube rabbit hole","Picture pick",[["How things are made","IN"],["Space & nature","EX"],["Sports","CH"],["Music","MA"]]],
+  ["They always say…","Say-it",[['"But why?"',"EX"],['"I\'ll handle it"',"CA"],['"Let me explain"',"ST"],['"Race you!"',"CH"]]],
+  ["Group project role","Scene",[["Leader","CA"],["Builder","IN"],["Writer","ST"],["Designer","MA"]]]]];
+const BANDS=["Nursery–KG","Grade 1–6","Grade 7–12"];
+const T={
+ IN:{look:["Takes toys apart and puts them back, often better.","Builds before reading the instructions and asks how everything works.","Wants to know how things are made, then starts making them."],
+     tryit:["A box, some tape and one challenge: a bridge for a toy car.","Fix one small thing at home together this weekend.","Pick a simple kit and finish it together."],streak:"keeps tinkering until it works",fac:"Mechatronics & robotics lab"},
+ EX:{look:["Stops for every ant, leaf and puddle.","Asks 'why?' until you run out of answers.","Goes deep on space, nature or how the body works."],
+     tryit:["A 10-minute 'what can we find?' walk.","Pick one 'why' a day and look it up together.","Watch one documentary together and talk about it."],streak:"never stops asking why",fac:"Science labs & eco club"},
+ ST:{look:["Gives every toy a character and a voice.","Narrates the whole day and remembers every line.","Has opinions and the words to argue them."],
+     tryit:["Start a bedtime story and let them finish it.","A voice-note story challenge with a grandparent.","Pick a dinner topic and let them take a side."],streak:"finds the words for everything",fac:"Library, drama & debate"},
+ MA:{look:["Dances to every tune and sings in the car.","Hums, draws or performs whenever there's an audience.","Lives in playlists, covers or sketchbooks."],
+     tryit:["Make instruments from kitchen things.","Hold a family show night this week.","Ask them to teach you their favourite song."],streak:"brings rhythm and colour",fac:"Music lab & art studio"},
+ CA:{look:["Gets the other children into a game.","Organises friends and spots who is left out.","Takes charge of group projects and plans."],
+     tryit:["Let them plan a small family outing.","Give them a real job: run the next playdate.","Let them lead one family decision this week."],streak:"brings others along",fac:"Student council & house system"},
+ CH:{look:["Climbs everything and runs instead of walking.","Learns best by doing and loves a race.","Trains, competes and keeps score."],
+     tryit:["Protect one outdoor hour every day.","Turn spellings or tables into a running game.","Try a new sport together this month."],streak:"never sits still for long",fac:"Sports academy & swimming"}};
+
+const S={city:"Mumbai",campus:0,step:0,grade:null,ans:[],timer:null};
+const sc=document.getElementById('sc'),cityEl=document.getElementById('city');
+cityEl.innerHTML=Object.keys(CITIES).map(c=>`<option>${c}</option>`).join('');
+cityEl.onchange=()=>{S.city=cityEl.value;S.campus=0;theme();render()};
+function theme(){const b=BRAND[CITIES[S.city][S.campus][1]];document.documentElement.style.setProperty('--b',b[0]);document.documentElement.style.setProperty('--bd',b[1])}
+function pb(n){return `<div class="pb">${[0,1,2,3,4].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`}
+function qr(){let s=7,o='';const r=()=>(s=s*16807%2147483647)/2147483647;const f=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;for(let y=0;y<21;y++)for(let x=0;x<21;x++){if(!((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))&&r()>.52)o+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg viewBox="0 0 21 21" width="150" height="150">${o+f(0,0)+f(14,0)+f(0,14)}</svg>`}
+function result(){const sc={};S.ans.forEach((p,i)=>sc[p]=(sc[p]||0)+3-i*0.5);const r=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);const top=r[0],str=r[1]||S.ans[1];const id=S.grade*64+S.idx[0]*16+S.idx[1]*4+S.idx[2]+1;return {top,str,id}}
+function render(){
+ const st=S.step,c=CITIES[S.city],cp=c[S.campus][0];
+ document.querySelectorAll('#steps li').forEach(li=>{const k=+li.dataset.s;const cur=st<=0?0:st<=1?1:st<=4?2:st===5?5:6;li.classList.toggle('on',k===cur);li.classList.toggle('done',k<cur)});
+ let h='';
+ if(st===0){sc.className='sc splash';h=`<div class="qt" style="color:#fff">What's your child's superpower?</div><div class="qrb">${qr()}</div><div style="font-weight:700">5 taps · free personal report</div><div class="sm" style="color:#aaa">The QR on the cinema screen opens this</div><button class="btn" style="background:#e7c67a;color:#4e1320;margin-top:8px" data-go="scan">Simulate scan</button>`}
+ else{sc.className='sc';
+ if(st===1){h=`${pb(1)}<div class="qt">Your child is in…</div><div class="opts">${GR.map((g,i)=>`<button class="opt" style="min-height:0" data-g="${i}">${g}</button>`).join('')}</div>`}
+ else if(st<=4){const q=BANK[AGE(S.grade)][st-2];h=`${pb(st)}<div class="sm">${GR[S.grade]} · question ${st-1} of 3</div><div class="qt">${q[0]}</div><div class="opts">${q[2].map((o,i)=>`<button class="opt" data-a="${i}">${ICON[o[1]]}${o[0]}</button>`).join('')}</div>`}
+ else if(st===5){h=`${pb(5)}<div class="qt">Report ready!</div><div class="sm">Where should we send it?</div><div class="fld"><small>Your name</small>Priya Sharma</div><div class="fld"><small>Mobile</small>98XXX XXX10</div><div class="fld"><small>Email</small>priya@gmail.com</div>${c.length>1?`<div class="seg">${c.map((x,i)=>`<button class="${i===S.campus?'on':''}" data-c="${i}">${x[0]}</button>`).join('')}</div>`:`<div class="fld"><small>Campus · from ${S.city} QR</small>${cp}</div>`}<div class="tk"><i>✓</i>GEMS may contact me about admissions</div><button class="btn" style="margin-top:auto" data-go="unlock">Unlock report</button>`}
+ else if(st===6){h=`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center"><div class="ring" id="ring" style="--p:0"><i id="pct">0%</i></div><div class="qt" style="font-size:24px">Reading your answers…</div><div class="chk" id="chk"><div><b>✓</b> ${GR[S.grade]} milestones</div><div><b>✓</b> 3 answers matched</div><div><b>✓</b> 1 of 512 profiles</div><div><b>✓</b> Matching ${cp}</div></div></div>`}
+ else{const r=result(),a=AGE(S.grade),t=T[r.top];h=`<div class="hd"><div class="sm">${GR[S.grade]} · Superpower</div><div class="qt">The ${P[r.top]}</div><div class="sm">with a ${P[r.str]} streak: ${T[r.str].streak}</div></div><div class="ln"><b>At this age it looks like</b>${t.look[a]}</div><div class="ln"><b>Try this week</b>${t.tryit[a]}</div><div class="ln"><b>Grows at ${cp}</b>${t.fac}</div><div style="margin-top:auto;display:grid;gap:8px"><button class="btn" data-go="pdf">Download PDF</button><button class="btn g" data-go="visit">Book full report visit</button></div><div class="rid">Report ${r.id} of 512 · <button class="btn ghost" style="display:inline;width:auto" data-go="again">Try again</button></div><div class="toast" id="toast"></div>`}}
+ sc.innerHTML=h;sc.firstElementChild&&sc.classList.add('fade');setTimeout(()=>sc.classList.remove('fade'),300);
+ if(st===6)load();
+}
+function load(){let p=0;const ring=document.getElementById('ring'),pct=document.getElementById('pct'),ck=[...document.querySelectorAll('#chk div')];clearInterval(S.timer);S.timer=setInterval(()=>{p+=4;ring.style.setProperty('--p',p);pct.textContent=Math.min(p,100)+'%';ck.forEach((d,i)=>d.classList.toggle('on',p>(i+1)*22));if(p>=100){clearInterval(S.timer);setTimeout(()=>{S.step=7;render()},250)}},110)}
+function toast(m){const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+sc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go==='scan'){S.step=1;render()}
+ else if(b.dataset.g!=null){S.grade=+b.dataset.g;S.ans=[];S.idx=[];b.classList.add('sel');setTimeout(()=>{S.step=2;render()},180)}
+ else if(b.dataset.a!=null){const q=BANK[AGE(S.grade)][S.step-2];S.ans.push(q[2][+b.dataset.a][1]);S.idx.push(+b.dataset.a);b.classList.add('sel');setTimeout(()=>{S.step++;render()},180)}
+ else if(b.dataset.c!=null){S.campus=+b.dataset.c;theme();render()}
+ else if(b.dataset.go==='unlock'){S.step=6;render()}
+ else if(b.dataset.go==='pdf')toast('The live build saves a 1-page PDF and sends it on WhatsApp.');
+ else if(b.dataset.go==='visit')toast('Opens campus visit slots. The child takes the 20–25 question test there.');
+ else if(b.dataset.go==='again'){S.step=1;render()}
+});
+
+// question bank tabs
+const tabs=document.getElementById('tabs'),bank=document.getElementById('bank');
+function showBand(i){tabs.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',i===j));bank.innerHTML=BANK[i].map(q=>`<div class="bq"><div class="fm">${q[1]}</div><h3>${q[0]}</h3><ul>${q[2].map(o=>`<li>${o[0]}<em>${P[o[1]]}</em></li>`).join('')}</ul></div>`).join('')}
+tabs.innerHTML=BANDS.map((b,i)=>`<button data-i="${i}">${b}</button>`).join('');
+tabs.onclick=e=>{const b=e.target.closest('button');if(b)showBand(+b.dataset.i)};showBand(1);
+
+// ads
+const ADS=[
+ ["Look next to you",true,"The voice-over speaks to the hall: \"Look at the child sitting next to you. What's their superpower?\" Parents turn to their own child, and the QR lands right then. This only works in a cinema.",[[5,"#3a2a30","VO to the hall"],[5,"#751e2e","Kids' faces"],[10,"#a07c2c","QR + countdown"]],'<rect width="400" height="150" fill="#120b0e"/><circle cx="170" cy="88" r="28" fill="#e7c67a"/><circle cx="240" cy="96" r="20" fill="#c9a7ae"/><path d="M128 150c6-28 22-38 42-38s36 10 42 38z" fill="#751e2e"/><path d="M212 150c5-22 16-30 28-30s23 8 28 30z" fill="#4e1320"/><text x="200" y="34" fill="#fff" font-size="16" text-anchor="middle" font-family="Inter" font-weight="700">"Look at the child next to you"</text>'],
+ ["The reveal",false,"Quick cuts of real GEMS kids with a robot arm, a tabla, a football and a debate. A power label stamps onto each one, then: \"Which one is yours?\" It's shot on our own campuses, so it doubles as a facilities showcase.",[[10,"#1b2a5c","4 kids × 2.5 s"],[10,"#a07c2c","\"Which one is yours?\" + QR"]],'<rect width="400" height="150" fill="#1b2a5c"/><g font-family="Inter" font-weight="700" font-size="13" text-anchor="middle"><rect x="40" y="30" width="90" height="90" rx="10" fill="#a07c2c"/><text x="85" y="80" fill="#fff">INVENTOR</text><rect x="155" y="30" width="90" height="90" rx="10" fill="#751e2e"/><text x="200" y="80" fill="#fff">MAESTRO</text><rect x="270" y="30" width="90" height="90" rx="10" fill="#e7c67a"/><text x="315" y="80" fill="#1b2a5c">CAPTAIN</text></g>'],
+ ["Play along",false,"Question 1 plays on the big screen and the whole hall answers in their heads. \"Want the answer? Finish in 5 taps.\" It's motion graphics only, so it's the cheapest and fastest to make.",[[8,"#751e2e","Question on screen"],[12,"#a07c2c","\"Finish on your phone\" + QR"]],'<rect width="400" height="150" fill="#4e1320"/><text x="200" y="44" fill="#e7c67a" font-size="19" text-anchor="middle" font-family="Inter" font-weight="700">Free time, they\'re…</text><rect x="105" y="62" width="90" height="30" rx="15" fill="#fff"/><rect x="205" y="62" width="90" height="30" rx="15" fill="#fff" opacity=".45"/><rect x="105" y="102" width="90" height="30" rx="15" fill="#fff" opacity=".45"/><rect x="205" y="102" width="90" height="30" rx="15" fill="#fff" opacity=".45"/>'],
+ ["Spotlight",false,"A child walks into a cinema spotlight and the room cheers. \"Every child is the hero of their own story.\" It also works as a static slide for the interval and lobby standees.",[[8,"#3a2a30","Spotlight walk-in"],[12,"#a07c2c","Hero line + QR"]],'<rect width="400" height="150" fill="#07060a"/><path d="M110 150 L182 0 L218 0 L290 150z" fill="#a07c2c" opacity=".35"/><circle cx="200" cy="98" r="18" fill="#e7c67a"/><path d="M176 150c4-18 13-26 24-26s20 8 24 26z" fill="#e7c67a"/>']];
+document.getElementById('ads').innerHTML=ADS.map((a,i)=>`<div class="ad"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">${a[4]}</svg><div class="in"><h3>${a[0]}${a[1]?'<span class="tag">Our pick</span>':''}</h3><p>${a[2]}</p><div class="sbw"><button class="play" data-p="${i}" aria-label="Play ${a[0]}">▶</button><div><div class="sb" id="sb${i}">${a[3].map(s=>`<div style="flex:${s[0]};background:${s[1]}">${s[2]}</div>`).join('')}<span class="head"></span></div><div class="secs"><span>0 s</span><span>10 s</span><span>20 s</span></div></div></div></div></div>`).join('');
+document.getElementById('ads').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;const h=document.querySelector(`#sb${b.dataset.p} .head`);h.style.display='block';h.style.transition='none';h.style.left='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{h.style.transition='left 5s linear';h.style.left='calc(100% - 3px)'}));setTimeout(()=>{h.style.display='none'},5300)});
+document.querySelectorAll('.sbw>div').forEach(d=>d.style.flex='1');
+
+theme();render();
+}
+</script>
+</body>
+</html>
