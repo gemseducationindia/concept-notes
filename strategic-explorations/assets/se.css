@@ -155,3 +155,8 @@ ol.n.h{grid-template-columns:repeat(4,1fr);gap:8px 12px}
 }
 @media print{.bar,.lock{display:none}body{background:#fff}}
 .card .ft .go{color:#fff;font-size:14px}
+.hubg{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hubg .card .top h2{font-size:22px}
+@media (max-width:1240px){.hubg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.hubg{grid-template-columns:1fr}}
+.card .ft .go{white-space:nowrap}
