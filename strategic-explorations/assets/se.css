@@ -161,8 +161,30 @@ ol.n.h{grid-template-columns:repeat(4,1fr);gap:8px 12px}
 }
 @media print{.bar,.lock{display:none}body{background:#fff}}
 .card .ft .go{color:#fff;font-size:14px}
-.hubg{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hubg{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hubg .card .top h2{font-size:22px}
 @media (max-width:1240px){.hubg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.hubg{grid-template-columns:1fr}}
 .card .ft .go{white-space:nowrap}
+
+/* tables (Tech tools) */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+.tb{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.35}
+.tb th,.tb td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tb thead th{position:sticky;top:0;background:#f8fafc;color:var(--mut);font-weight:600;font-size:12.5px;white-space:nowrap}
+.tb tbody th{font-weight:600;color:var(--ink);min-width:170px}
+.tb tbody th small{display:block;font-weight:400;color:var(--faint);font-size:12px;margin-top:1px}
+.tb tr.grp th{background:var(--acs);color:var(--ac);font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:6px 10px}
+.tb tbody tr:not(.grp):hover{background:#fafbfd}
+.tb td.yes{color:#334155;white-space:nowrap}
+.tb td.no{color:#cbd5e1}
+.tb td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tb td.c{text-align:center;font-variant-numeric:tabular-nums;color:var(--mut)}
+.tb tr.tot th,.tb tr.tot td{font-weight:700;border-bottom:0;background:#f8fafc}
+.tb tbody tr:last-child th,.tb tbody tr:last-child td{border-bottom:0}
+.tb.sm td.no{color:var(--faint)}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.pd{background:#fee2e2;color:#b91c1c}.pf{background:#dcfce7;color:#15803d}.pm{background:#e0f2fe;color:#0369a1}
+.pp{background:#fef3c7;color:#b45309}.pv{background:#f3e8ff;color:#7e22ce}.pn{background:#f1f5f9;color:#64748b}
+.kpi .stat{font-size:32px}.kpi .stat span{font-size:16px;color:var(--faint);font-weight:600}
+.kpi .sub{margin-top:4px}
