@@ -48,7 +48,7 @@
     }).then(function(buf){
       app.innerHTML=dec.decode(buf); gate.hidden=true; app.hidden=false;
       document.title=P.t; wire(name);
-      if(location.hash){var t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView()}
+      if(location.hash){var t=document.getElementById(location.hash.slice(1)); if(t){var f=t.closest('.pane-full'),r=document.getElementById('ipt-full'); if(f&&r) r.checked=true; t.scrollIntoView()}}
     })
   }
   function wire(name){
