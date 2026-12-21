@@ -194,3 +194,5 @@ ol.n.h{grid-template-columns:repeat(4,1fr);gap:8px 12px}
 .tb.wide thead th:first-child{background:#f8fafc;z-index:2}
 .tb.wide tbody tr:not(.grp) th{min-width:150px;max-width:190px}
 .tb td small.cn{display:block;color:var(--faint);font-size:11.5px;font-weight:400}
+.ph h2{font:700 clamp(22px,2.2vw,28px)/1.15 "Bricolage Grotesque";letter-spacing:-.01em;margin-top:2px;color:var(--ink)}
+.shot{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
