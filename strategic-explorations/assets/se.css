@@ -195,4 +195,23 @@ ol.n.h{grid-template-columns:repeat(4,1fr);gap:8px 12px}
 .tb.wide tbody tr:not(.grp) th{min-width:150px;max-width:190px}
 .tb td small.cn{display:block;color:var(--faint);font-size:11.5px;font-weight:400}
 .ph h2{font:700 clamp(22px,2.2vw,28px)/1.15 "Bricolage Grotesque";letter-spacing:-.01em;margin-top:2px;color:var(--ink)}
-.shot{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.vh{grid-column:span 12;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:6px 12px;margin-top:10px}
+.vh .k{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ac)}
+.vh h3{font:700 21px/1.2 "Bricolage Grotesque";letter-spacing:-.01em;color:var(--ink);margin-top:2px}
+.pill{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;font-size:12.5px;color:var(--mut);margin:2px 0 2px 6px}
+.band{grid-column:span 12;background:linear-gradient(135deg,#0f1a2e,#1b2740);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center;color:#fff}
+.band .bk{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5eead4;font-weight:700}
+.band .bt{font:600 16px/1.3 "Bricolage Grotesque";color:#fff;margin-top:2px}
+.band .bn{font:700 38px/1 "Bricolage Grotesque";color:#5eead4}
+.band ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.band ul.tight{grid-template-columns:repeat(5,minmax(0,1fr))}
+.band li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:8px 11px;font-size:13.5px;font-weight:600;color:#fff}
+.band li span{display:block;font-weight:400;color:#a9b4c7;font-size:12.5px;margin-top:2px}
+.t .tg{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);font-weight:700;margin:-5px 0 8px 16px}
+.chip.no{background:#fff;color:#b91c1c;border:1px solid #fecaca}
+.flow{grid-column:span 12;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.flow b{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ac);margin-right:4px}
+.flow span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 11px;color:#334155}
+.flow span.on{background:#0f1a2e;color:#fff;border-color:#0f1a2e}
+.flow i{color:var(--faint);font-style:normal}
+@media (max-width:900px){.band{grid-template-columns:1fr}.band ul,.band ul.tight{grid-template-columns:repeat(2,minmax(0,1fr))}.pill{margin:2px 6px 2px 0}}
