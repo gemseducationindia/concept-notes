@@ -52,21 +52,39 @@
       if(location.hash){var t=document.getElementById(location.hash.slice(1)); if(t){var f=t.closest('.pane-full'),r=document.getElementById('ipt-full'); if(f&&r) r.checked=true; t.scrollIntoView()}}
     })
   }
-  // download buttons: the file is stored encrypted with the page's content key and opened here on click
+  // PDFs are stored encrypted with the page's content key and opened here:
+  // <button data-file> downloads one, <div data-file data-view> shows it in the page
   function files(key){
-    Array.prototype.forEach.call(app.querySelectorAll('[data-file]'),function(btn){
+    var got={};
+    function load(el){
+      var u=el.getAttribute('data-file');
+      if(!got[u]) got[u]=fetch(u).then(function(r){if(!r.ok)throw new Error('fetch');return r.arrayBuffer()}).then(function(b){
+        return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))
+      }).then(function(b){return URL.createObjectURL(new Blob([b],{type:'application/pdf'}))});
+      got[u].catch(function(){delete got[u]});
+      return got[u];
+    }
+    Array.prototype.forEach.call(app.querySelectorAll('button[data-file]'),function(btn){
       var label=btn.innerHTML;
       btn.addEventListener('click',function(){
         btn.disabled=true; btn.textContent='Preparing…';
-        fetch(btn.getAttribute('data-file')).then(function(r){if(!r.ok)throw new Error('fetch');return r.arrayBuffer()}).then(function(b){
-          return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))
-        }).then(function(b){
-          var url=URL.createObjectURL(new Blob([b],{type:'application/pdf'})), a=document.createElement('a');
+        load(btn).then(function(url){
+          var a=document.createElement('a');
           a.href=url; a.download=btn.getAttribute('data-save'); document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(function(){URL.revokeObjectURL(url)},60000);
           btn.innerHTML=label;
         }).catch(function(){btn.textContent='Could not download. Refresh the page and try again'}).then(function(){btn.disabled=false});
       });
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('[data-view]'),function(box){
+      load(box).then(function(url){
+        // phones and tablets cannot scroll a PDF inside a page, so they get a button that opens it in their own viewer
+        var touch=/iPad|iPhone|iPod|Android/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+        box.textContent='';
+        var el=document.createElement(touch||navigator.pdfViewerEnabled===false?'a':'iframe');
+        if(el.tagName==='A'){el.className='dl'; el.href=url; el.textContent='Open the PDF'}
+        else{el.src=url; el.title=box.getAttribute('data-view')}
+        box.appendChild(el);
+      }).catch(function(){box.textContent='Could not open the PDF. Refresh the page and try again.'});
     });
   }
   function wire(name){
