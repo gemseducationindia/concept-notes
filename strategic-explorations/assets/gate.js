@@ -29,7 +29,7 @@
   }
   // login key (from the password) -> the login's private key -> this site's content key -> the page
   function open(u,raw){
-    var name;
+    var name, key;
     return Promise.all([getJSON(BASE+'users.json'),getJSON(P.a)]).then(function(r){
       var entry=r[0][u], sealed=r[1][u];
       if(!entry) throw new Error('user');
@@ -44,12 +44,30 @@
     }).then(function(ck){
       return crypto.subtle.importKey('raw',ck,'AES-GCM',false,['decrypt'])
     }).then(function(k){
+      key=k;
       return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(P.iv)},k,b64(P.ct))
     }).then(function(buf){
       app.innerHTML=dec.decode(buf); gate.hidden=true; app.hidden=false;
-      document.title=P.t; wire(name);
+      document.title=P.t; wire(name); files(key);
       if(location.hash){var t=document.getElementById(location.hash.slice(1)); if(t){var f=t.closest('.pane-full'),r=document.getElementById('ipt-full'); if(f&&r) r.checked=true; t.scrollIntoView()}}
     })
+  }
+  // download buttons: the file is stored encrypted with the page's content key and opened here on click
+  function files(key){
+    Array.prototype.forEach.call(app.querySelectorAll('[data-file]'),function(btn){
+      var label=btn.innerHTML;
+      btn.addEventListener('click',function(){
+        btn.disabled=true; btn.textContent='Preparing…';
+        fetch(btn.getAttribute('data-file')).then(function(r){if(!r.ok)throw new Error('fetch');return r.arrayBuffer()}).then(function(b){
+          return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))
+        }).then(function(b){
+          var url=URL.createObjectURL(new Blob([b],{type:'application/pdf'})), a=document.createElement('a');
+          a.href=url; a.download=btn.getAttribute('data-save'); document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){URL.revokeObjectURL(url)},60000);
+          btn.innerHTML=label;
+        }).catch(function(){btn.textContent='Could not download. Refresh the page and try again'}).then(function(){btn.disabled=false});
+      });
+    });
   }
   function wire(name){
     var b=document.querySelector('[data-lock]');
